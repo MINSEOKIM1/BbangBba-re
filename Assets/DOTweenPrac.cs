@@ -84,10 +84,7 @@ public class DOTweenPrac : MonoBehaviour
             timeElapsed += Time.deltaTime;
             buffTimer += Time.deltaTime;
             
-            timeText.text = string.Format(
-                "{0:00}:{1:00}",
-                Mathf.FloorToInt(timeElapsed / 60),
-                Mathf.FloorToInt(timeElapsed % 60));
+            timeText.text = TimeSpan.FromSeconds(timeElapsed).ToString("mm':'ss'.'fff");
             
             if (buffTimer >= 10)
             {
